@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Preview the view from your cinema seat before you book.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Me Best Seat</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#151b26;--panel2:#1c2432;--line:#2b3546;--muted:#9aa6b8;--gold:#edbd73;--green:#70d7ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0e14ed;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:800;letter-spacing:-.5px}.brand b{color:var(--gold)}.tag{font-size:9px;color:var(--gold);border:1px solid #665235;border-radius:20px;padding:5px 8px;letter-spacing:.8px}
+main{max-width:760px;margin:auto;padding:18px 13px 32px}.eyebrow{font-size:9px;color:var(--gold);letter-spacing:1.5px;font-weight:800;margin:0 0 7px}
+h1{font-size:29px;line-height:1.07;letter-spacing:-1px;margin:0}h1 span{color:#9ba8bb}.sub{color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0 15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h2{font-size:15px;margin:0;font-weight:750}.hint{font-size:10px;color:var(--muted)}
+select,input,button{font:inherit}select,input{background:#0e131d;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;min-height:40px}
+label{display:block;color:#b9c2d0;font-size:10px;margin:0 0 5px}
+.hallrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.screenline{width:76%;height:12px;border-top:3px solid #dbe3ef;border-radius:50%;margin:20px auto 13px;text-align:center}
+.screenline span{position:relative;top:-10px;background:var(--panel);padding:0 8px;font-size:8px;letter-spacing:2px;color:#aeb8c8}
+.seatgrid{display:flex;flex-direction:column;gap:7px;align-items:center;overflow-x:auto;padding:2px 0 7px}
+.row{display:flex;align-items:center;gap:4px}.rowname{width:12px;color:#758197;font-size:9px}
+.seat{border:1px solid #46546b;background:#29364a;border-radius:5px 5px 3px 3px;width:17px;height:17px;padding:0;min-height:0;flex:0 0 auto}
+.seat:active{transform:scale(.92)}.seat.sel{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px #edbd7333}
+.legend{display:flex;justify-content:center;gap:14px;color:var(--muted);font-size:9px;margin:7px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:#29364a;border:1px solid #46546b;margin-right:4px}.dot.gold{background:var(--gold);border-color:var(--gold)}
+.selected{display:flex;align-items:center;justify-content:space-between;background:#24231f;border:1px solid #55452e;border-radius:10px;padding:10px 12px;margin-top:9px}
+.selected strong{display:block;font-size:19px;color:var(--gold)}.selected small{font-size:9px;color:var(--muted)}
+.btn{border:0;background:var(--gold);color:#1a1712;border-radius:9px;padding:11px 13px;font-size:11px;font-weight:800;min-height:40px}
+.btn.secondary{background:#273144;color:#e9edf4;border:1px solid #3b485e}.btnrow{display:flex;gap:8px;margin-top:9px}.btnrow button{flex:1}
+#view{display:block;width:100%;height:240px;background:radial-gradient(ellipse at 50% 30%,#26354b,#0b1019 72%);border-radius:10px;border:1px solid #303b4e}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
+.stat{background:#1d2634;border-radius:9px;padding:9px}.stat span{display:block;font-size:8px;color:var(--muted);letter-spacing:.7px}.stat b{display:block;font-size:18px;margin-top:3px}.stat small{font-size:9px;color:#8793a7}
+.note{font-size:10px;line-height:1.5;color:#8d99ac;margin:9px 1px 0}
+.compares{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#222d3e;border:1px solid #3c4b63;color:#e7ebf2;border-radius:8px;padding:7px 9px;font-size:10px}
+.dimgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dimgrid label{font-size:10px}
+details summary{cursor:pointer;color:#d8deea;font-size:12px;font-weight:700}
+.footer{font-size:9px;color:#667287;text-align:center;padding:14px 0 0;line-height:1.5}
+@media(min-width:650px){main{padding:28px 22px}.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.topgrid .card{margin:12px 0}.intro{margin-bottom:14px}#view{height:300px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">me <b>best seat</b></div><span class="tag">ANDROID FIRST · MVP</span></header>
+<main>
+<section class="intro">
+<p class="eyebrow">KNOW YOUR VIEW BEFORE YOU BOOK</p>
+<h1>Your seat.<br><span>Your point of view.</span></h1>
+<p class="sub">Choose a seat and see a geometric preview from that position. This first build uses a sample auditorium, not verified PVR INOX measurements.</p>
+</section>
+<div class="topgrid">
+<section class="card">
+<div class="cardhead"><h2>01 · Choose auditorium</h2><span class="hint">DEMO DATA</span></div>
+<div class="hallrow">
+<div><label for="cinema">Cinema</label><select id="cinema"><option>PVR INOX (sample)</option><option>Custom test hall</option></select></div>
+<div><label for="hall">Auditorium</label><select id="hall"><option>Screen 1</option></select></div>
+</div>
+<p class="note">PVR INOX is the intended pilot partner, not a confirmed data provider. This sample is not affiliated with the company.</p>
+</section>
+<section class="card">
+<div class="cardhead"><h2>02 · Screen preview</h2><span class="hint" id="seatTag">F08</span></div>
+<canvas id="view" aria-label="Illustrative first-person cinema seat view"></canvas>
+<div class="stats">
+<div class="stat"><span>SCREEN DISTANCE</span><b id="distance">—</b><small>metres</small></div>
+<div class="stat"><span>HORIZONTAL ANGLE</span><b id="horizontal">—</b><small>degrees</small></div>
+<div class="stat"><span>VERTICAL ANGLE</span><b id="vertical">—</b><small>degrees</small></div>
+<div class="stat"><span>APPARENT SCREEN WIDTH</span><b id="width">—</b><small>angular degrees</small></div>
+</div>
+<p class="note">This is a mathematical perspective illustration, not a photograph or validated optical simulation.</p>
+</section>
+</div>
+<section class="card">
+<div class="cardhead"><h2>03 · Select your seat</h2><span class="hint">TAP ANY SEAT</span></div>
+<div class="screenline"><span>SCREEN</span></div>
+<div class="seatgrid" id="seatgrid"></div>
+<div class="legend"><span><i class="dot gold"></i>Selected</span><span><i class="dot"></i>Sample seat</span></div>
+<div class="selected"><div><small>SELECTED SEAT</small><strong id="selectedSeat">F · 08</strong></div><span class="hint">Preview updates instantly</span></div>
+<div class="btnrow"><button class="btn" id="addCompare">＋ Compare seat</button><button class="btn secondary" id="clearCompare">Clear comparison</button></div>
+<div class="compares" id="compareList" style="margin-top:9px"></div>
+</section>
+<section class="card">
+<details>
+<summary>04 · Change sample auditorium measurements</summary>
+<p class="note">Replace these values with measurements from a real auditorium. All dimensions are in metres.</p>
+<div class="dimgrid" style="margin-top:12px">
+<div><label for="sw">Screen width</label><input id="sw" type="number" value="12" step=".1"></div>
+<div><label for="sh">Screen centre height</label><input id="sh" type="number" value="4" step=".1"></div>
+<div><label for="fd">First row distance</label><input id="fd" type="number" value="6" step=".1"></div>
+<div><label for="rs">Row spacing</label><input id="rs" type="number" value="1.1" step=".05"></div>
+<div><label for="ss">Seat spacing</label><input id="ss" type="number" value=".85" step=".05"></div>
+<div><label for="fr">Floor rise per row</label><input id="fr" type="number" value=".12" step=".01"></div>
+</div>
+<button class="btn" id="apply" style="width:100%;margin-top:10px">Apply measurements</button>
+</details>
+</section>
+<section class="card">
+<h2>What makes a real seat preview accurate?</h2>
+<p class="note">For a verified PVR INOX auditorium we need the screen's physical dimensions and location, individual seat coordinates, row elevations, aisle/row curvature, and measured camera reference photographs. We must label every value by source and confidence. Sound percentages and obstruction scores should not be invented.</p>
+</section>
+<div class="footer">ME BEST SEAT · OFFLINE-CAPABLE PROTOTYPE<br>Not affiliated with or endorsed by PVR INOX. No AI services or API keys are used by this app.</div>
+</main>
+<script src="./app.js"></script>
+</body></html>
